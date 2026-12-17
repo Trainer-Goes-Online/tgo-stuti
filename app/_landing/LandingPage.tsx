@@ -14,7 +14,7 @@ import { StickyCta } from './StickyCta';
 import { TrustRow } from './TrustRow';
 
 /**
- * Stutie Gupta · 1:1 Breakthrough Call landing page. SDP VSL skin, in the
+ * Stutie Gupta · free 15-min Private 1:1 Consultation landing page. SDP VSL skin, in the
  * copy's order:
  *
  *   0a announcement strip   §11 chrome                 brand bar
@@ -46,6 +46,9 @@ export default function LandingPage() {
       <Faq />
       <Finale />
       <StickyCta />
+      {/* CTAs link straight to /book-a-call. The pre-call quiz (QuizModal.tsx
+          + /api/lead) is kept in the codebase but not mounted; re-add
+          <QuizGate /> here to switch it back on. */}
     </main>
   );
 }

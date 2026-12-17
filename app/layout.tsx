@@ -9,9 +9,9 @@ import FunnelTracker from '@/components/shared/FunnelTracker';
 import MetaPixel from '@/components/shared/MetaPixel';
 
 export const metadata: Metadata = {
-  title: 'Get Answers To Your Biggest Life Questions · Stutie Gupta',
+  title: 'You’ve Built A Successful Life. But Some Questions Still Don’t Have Clear Answers. · Stutie Gupta',
   description:
-    'One Personalised Reading That Goes Beyond Just Your Kundli & Numbers, through Stutie Gupta’s 4D Clarity Method.',
+    'Personalised Spiritual Guidance That Goes Beyond Conventional Astrology, Numerology & Future Predictions, through Stutie Gupta’s 4D Clarity Method.',
   /* Pre-launch: comes off once the placeholders, legal pages and domain are in. */
   robots: { index: false, follow: false },
 };

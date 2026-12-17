@@ -13,11 +13,13 @@ export function Finale() {
     <section id="finale" className="sdp-finale sdp-dark">
       <div className="sdp-wrap sdp-finale-inner">
         <h2 className="sdp-h1" data-sdp-reveal>
+          <span className="sdp-h1-l1">You’ve Built A Successful Life.</span>
           <span className="sdp-h1-l1">
-            Get Answers To Your <em>Biggest Life Questions</em>
+            But Some Questions Still Don’t Have <em>Clear Answers.</em>
           </span>
           <span className="sdp-h1-l2">
-            Through One Personalised Reading That Goes Beyond Just Your Kundli &amp; Numbers.
+            Personalised Spiritual Guidance That Goes Beyond Conventional Astrology, Numerology &amp; Future
+            Predictions.
           </span>
         </h2>
 

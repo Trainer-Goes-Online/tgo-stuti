@@ -13,12 +13,12 @@ export function Expert() {
     <section id="expert" className="sdp-coach sdp-dark">
       <div className="sdp-wrap">
         <SectionMasthead
+          eyebrow="Meet Stutie Gupta, The Soul Architect"
           title={
             <>
-              Meet Stutie Gupta, <em>The Soul Architect</em>
+              17+ Years Of Exploring Life <em>Beyond What Your Horoscope Can Reveal</em>
             </>
           }
-          sub="The Expert Who Looks Beyond Your Horoscope To Understand The Bigger Picture."
           delay=".06s"
         />
 
@@ -46,13 +46,14 @@ export function Expert() {
           <div className="sdp-coach-body" data-sdp-reveal style={{ '--d': '.1s' } as CSSProperties}>
             <p className="lede">
               With <strong>17+ years of experience</strong> in Astrology, Numerology, Vastu and energy-based
-              practices, Stutie Gupta has guided <strong>1000+ people globally</strong>, helping them better
-              understand the challenges and recurring patterns in their lives.
+              practices, Stutie Gupta has guided <strong>1000+ people globally</strong>, helping them explore
+              important questions about their relationships, personal lives, careers and spiritual journeys.
             </p>
             <p>
-              Unlike conventional readings that focus on a single modality, her approach looks at your birth
-              chart, numbers, soul-level insights and surroundings together, offering a more comprehensive
-              perspective on your career, finances, marriage, relationships and important life decisions.
+              Unlike conventional readings that focus on a single modality, her approach looks at{' '}
+              <strong>your birth chart, numbers, soul-level insights and surroundings together</strong>, offering
+              a more comprehensive perspective on your career, marriage, relationships and important life
+              decisions.
             </p>
             <p>
               Today, through her signature <strong>4D Clarity Method</strong>, she offers personalised guidance

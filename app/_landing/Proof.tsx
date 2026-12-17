@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { CaseStudies } from './CaseStudies';
 import { ChatSlider } from './ChatSlider';
 import { SectionMasthead } from './SectionMasthead';
 import { VideoTestimonials } from './VideoTestimonials';
@@ -13,7 +14,7 @@ export function Proof() {
               From Feeling Stuck To <em>Finally Finding Answers</em>
             </>
           }
-          sub="See how people navigating career uncertainty, major life changes, emotional struggles and difficult decisions found greater clarity, confidence and direction through personalised 4D readings."
+          sub="See how people navigating major life changes, emotional struggles and difficult decisions found greater clarity, confidence and direction through personalised 4D readings."
           delay=".06s"
         />
 
@@ -24,6 +25,10 @@ export function Proof() {
 
       <div className="sdp-wrap sdp-chat-wrap" data-sdp-reveal>
         <ChatSlider />
+      </div>
+
+      <div className="sdp-wrap">
+        <CaseStudies />
       </div>
     </section>
   );

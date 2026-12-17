@@ -1,27 +1,13 @@
 import type { CSSProperties } from 'react';
+import { CALL_DECK, CALL_STEPS } from '@/lib/call-copy';
 import { CtaLockup } from './CtaLockup';
 import { SectionMasthead } from './SectionMasthead';
 
 /**
- * BEAT 7 · what the call covers (§1 call-agenda ledger, LIGHT-ALT). This is
- * the order the call runs in and the copy numbers it, so the ordinals stay
- * and a spine joins them. Titles and bodies verbatim.
+ * BEAT 7 · what happens on the call (§1 call-agenda ledger, LIGHT-ALT). This
+ * is the order the call runs in and the copy numbers it, so the ordinals stay
+ * and a spine joins them. Titles and bodies verbatim, from lib/call-copy.ts.
  */
-const STEPS = [
-  {
-    title: 'Identify Your Most Pressing Life Question',
-    body: 'Briefly share the one area of your life where you’re seeking guidance, whether it’s a career decision, financial concern, relationship or something else, and what you’d most like to understand.',
-  },
-  {
-    title: 'Understand What A Comprehensive 4D Reading Could Reveal',
-    body: 'Learn how looking at your birth chart, numbers, current energy patterns and surroundings together could offer a different perspective from a conventional Astrology or Numerology consultation.',
-  },
-  {
-    title: 'Know Exactly What Your Next Step Could Look Like',
-    body: 'Understand whether the 4D Clarity Method is relevant to your concerns, what your personalised reading would involve and how to proceed if you decide it’s right for you.',
-  },
-] as const;
-
 export function CallAgenda() {
   return (
     <section id="call" className="sdp-agenda sdp-light-alt">
@@ -29,15 +15,15 @@ export function CallAgenda() {
         <SectionMasthead
           title={
             <>
-              What Can You Expect From Your <em>Private 1:1 Breakthrough Call?</em>
+              What Happens During Your <em>Private 1:1 Consultation?</em>
             </>
           }
-          sub="A focused conversation about the problems you’re facing, the answers you’re looking for and whether a comprehensive 4D reading is the right approach for you."
+          sub={CALL_DECK}
           delay=".06s"
         />
 
         <ol className="sdp-agenda-list">
-          {STEPS.map((s, i) => (
+          {CALL_STEPS.map((s, i) => (
             <li
               className="sdp-agenda-row"
               key={s.title}

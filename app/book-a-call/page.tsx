@@ -14,15 +14,17 @@ import { SiteFooter } from '@/components/shared/SiteFooter';
 import { AlertIcon, WhatsappIcon } from '@/components/shared/icons';
 import { CAL_LINK } from '@/lib/booking';
 import { calTracking, withCalTracking } from '@/lib/cal-tracking';
-import { CALL_DECK, CALL_IS_NOT, CALL_STEPS, FAQ_PRIOR, FAQ_REMEDIES, FAQ_WHO } from '@/lib/call-copy';
+import { CALL_DECK, CALL_NAME, CALL_NOTE, CALL_STEPS, FAQ_PRIOR, FAQ_REMEDIES, FAQ_WHO } from '@/lib/call-copy';
+import { rich } from '@/lib/rich';
 import { EMAIL_LABEL, LEGAL, PHONE_DIGITS } from '@/lib/legal';
+import { readLead } from '@/lib/lead-store';
 import { trackAddToCart, trackSchedule, trackViewItem } from '@/lib/track';
 
 const CAL_ORIGIN = 'https://app.cal.com';
 /** cal.com namespaces per EVENT, so the namespace IS the slug. */
 const CAL_NS = CAL_LINK.split('/')[1] ?? '';
 const CAL_URL = CAL_LINK ? `https://cal.com/${CAL_LINK}` : '';
-const CAL_BRAND = '#3B4A38';
+const CAL_BRAND = '#C9500A';
 
 const MOUNT_ID = 'sg-cal';
 
@@ -80,17 +82,17 @@ function bookingUid(e: unknown): string {
 }
 
 const RESCUE_WA_TEXT = encodeURIComponent(
-  "Hi, I'd like to book a Private 1:1 Breakthrough Call but none of the listed slots work for me. My details: Name: | Email: | Phone: | Preferred day and time:",
+  "Hi, I'd like to book a free 15-minute Private 1:1 Consultation with Stutie but none of the listed slots work for me. My details: Name: | Email: | Phone: | Preferred day and time:",
 );
 const RESCUE_MAILTO = LEGAL.email
-  ? `mailto:${LEGAL.email}?subject=${encodeURIComponent('Breakthrough Call: preferred slot request')}&body=${encodeURIComponent(
+  ? `mailto:${LEGAL.email}?subject=${encodeURIComponent('1:1 Consultation: preferred slot request')}&body=${encodeURIComponent(
       'Name:\nEmail:\nPhone:\nPreferred day and time:\n',
     )}`
   : '';
 
 const REASSURANCES = [
   ['Confirmation by email', 'It arrives the moment you book, with the joining details.'],
-  ['Directly with Stutie Gupta', 'A private, personalised conversation focused on your situation.'],
+  ['Directly with Stutie Gupta', 'A free 15-minute introductory consultation, focused on your situation.'],
 ] as const;
 
 const FAQS = [FAQ_WHO, FAQ_PRIOR, FAQ_REMEDIES];
@@ -159,9 +161,18 @@ export default function BookACallPage() {
       Cal.config = { ...Cal.config, forwardQueryParams: true };
       const ns = Cal.ns![CAL_NS];
 
+      /* Pre-fill from the quiz so the visitor does not type it twice. */
+      const lead = readLead();
+      const prefill: Record<string, string> = {};
+      if (lead) {
+        const name = `${lead.firstName} ${lead.lastName}`.trim();
+        if (name) prefill.name = name;
+        if (lead.email) prefill.email = lead.email;
+      }
+
       ns('inline', {
         elementOrSelector: `#${MOUNT_ID}`,
-        config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', ...calTracking() },
+        config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', ...prefill, ...calTracking() },
         calLink: CAL_LINK,
       });
       ns('ui', {
@@ -186,7 +197,7 @@ export default function BookACallPage() {
   return (
     <div className="sg-book">
       <div className="bk-strip">
-        Private 1:1 Breakthrough Call
+        Free 15-Min {CALL_NAME}
         <span className="bk-strip-sep" aria-hidden>
           ·
         </span>
@@ -198,7 +209,7 @@ export default function BookACallPage() {
           <div className="bk-mast">
             <span className="bk-pill">Book your call</span>
             <h1>
-              Book Your Private 1:1 <em>Breakthrough Call</em>
+              Book Your Free <em>{CALL_NAME}</em>
             </h1>
             <p className="bk-deck">{CALL_DECK}</p>
           </div>
@@ -282,7 +293,7 @@ export default function BookACallPage() {
           </div>
 
           <h2 className="bk-h2">
-            What Can You Expect From Your <em>Private 1:1 Breakthrough Call?</em>
+            What Happens During Your <em>{CALL_NAME}?</em>
           </h2>
           <ol className="bk-value">
             {CALL_STEPS.map((s, i) => (
@@ -300,7 +311,7 @@ export default function BookACallPage() {
               <details key={f.q}>
                 <summary>{f.q}</summary>
                 {f.a.map((para) => (
-                  <p key={para}>{para}</p>
+                  <p key={para}>{rich(para)}</p>
                 ))}
               </details>
             ))}
@@ -308,9 +319,9 @@ export default function BookACallPage() {
 
           <div className="bk-final">
             <h2>
-              One slot. <em>Then your answers.</em>
+              15 minutes with Stutie. <em>Then your next step.</em>
             </h2>
-            <p>{CALL_IS_NOT}</p>
+            <p>{CALL_NOTE}</p>
             <a className="bk-btn lg" href="#calendar">
               Take me to the calendar
               <span aria-hidden>&nbsp;&rarr;</span>

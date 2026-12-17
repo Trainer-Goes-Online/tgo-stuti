@@ -8,7 +8,8 @@
 
 import { SiteFooter } from '@/components/shared/SiteFooter';
 import { CheckIcon, SealCheckIcon } from '@/components/shared/icons';
-import { CALL_IS_NOT, CALL_NAME, CALL_STEPS, FAQ_PRIOR } from '@/lib/call-copy';
+import { CALL_NAME, CALL_NOTE, CALL_STEPS, FAQ_PRIOR } from '@/lib/call-copy';
+import { rich } from '@/lib/rich';
 import { EMAIL_LABEL, LEGAL } from '@/lib/legal';
 
 /* Step 1 of the call, verbatim: the one thing the copy asks the visitor to bring. */
@@ -42,7 +43,7 @@ export default function ThankYouPage() {
               <span className="ty-tick" aria-hidden>
                 <CheckIcon />
               </span>
-              Directly with Stutie Gupta
+              Free 15-minute consultation, directly with Stutie Gupta
             </li>
           </ul>
         </div>
@@ -66,7 +67,7 @@ export default function ThankYouPage() {
           </ol>
 
           <p className="ty-note">
-            {CALL_IS_NOT} Please join on time, from the link in your confirmation email.
+            {CALL_NOTE} Please join on time, from the link in your confirmation email.
           </p>
         </div>
       </section>
@@ -87,7 +88,7 @@ export default function ThankYouPage() {
             ))}
           </ul>
 
-          <p className="ty-note">{FAQ_PRIOR.a[0]}</p>
+          <p className="ty-note">{rich(FAQ_PRIOR.a[0])}</p>
         </div>
       </section>
 

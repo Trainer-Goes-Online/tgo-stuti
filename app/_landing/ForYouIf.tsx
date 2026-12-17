@@ -5,29 +5,28 @@ import { SectionMasthead } from './SectionMasthead';
 /**
  * BEAT 2 · this is for you if (§2, one-sided ✓ self-recognition list).
  * The copy disqualifies nobody, so no ✗ column, and it puts no CTA here.
- * Each row's opening clause is set bold at the sentence's own seam; every
- * word is the copy's.
+ * Each point has its own heading and body in the copy; every word verbatim.
  */
 const ITEMS = [
   {
-    head: 'You’ve been working hard but your career or business isn’t progressing,',
-    body: 'with missed opportunities, delayed promotions, financial setbacks or plans that repeatedly fall through.',
+    head: 'You Have Everything You Once Wanted, But Something Still Feels Missing',
+    body: 'You have a successful career, financial security and a comfortable lifestyle, yet you still struggle with a sense of emptiness, restlessness or dissatisfaction that you can’t fully explain.',
   },
   {
-    head: 'Your marriage or relationships keep running into problems,',
-    body: 'whether it’s repeated disagreements, broken relationships, delayed marriage or uncertainty about your future with someone.',
+    head: 'Your Marriage Or Relationship Isn’t As Fulfilling As The Life You’ve Built Together',
+    body: 'Despite having a secure and comfortable life, repeated disagreements, emotional distance or unresolved issues are affecting your relationship with your spouse or partner.',
   },
   {
-    head: 'You’ve consulted astrologers, numerologists or tried different remedies,',
-    body: 'but you’re still struggling with the same problems and haven’t received the clarity you were hoping for.',
+    head: 'You’re Worried About Your Children, Despite Giving Them Every Opportunity',
+    body: 'You’ve provided them with a good education and a secure upbringing, but concerns about their marriage, relationships, career or future still leave you worried and uncertain.',
   },
   {
-    head: 'You’re facing an important life decision,',
-    body: 'like changing jobs, starting a business, choosing a life partner or making a major investment, and don’t want to make a decision you’ll regret.',
+    head: 'You’re At An Important Crossroads In Your Career, Business Or Personal Life',
+    body: 'Whether you’re considering a leadership role, expanding your business, relocating or making a major life decision, you want to explore the bigger picture before moving forward.',
   },
   {
-    head: 'You feel there’s something you’re not understanding about your situation,',
-    body: 'and want a more comprehensive reading that goes beyond your Kundli to consider multiple aspects of your life.',
+    head: 'You’re Seeking A Deeper Understanding Of What You’re Experiencing',
+    body: 'Whether you’re dealing with personal loss, recurring emotional challenges or questions about your spiritual path, you’re looking for guidance that considers your individual circumstances rather than generic predictions.',
   },
 ] as const;
 
@@ -36,7 +35,7 @@ export function ForYouIf() {
     <section id="for-you" className="sdp-who sdp-light-alt">
       <div className="sdp-wrap">
         <SectionMasthead
-          eyebrow="For Men & Women Who Feel Stuck In Life Despite Their Best Efforts To Move Forward"
+          eyebrow="For Men & Women Who’ve Built A Successful Life But Still Have Unanswered Questions"
           title={
             <>
               This Is For You <em>If:</em>
@@ -51,8 +50,9 @@ export function ForYouIf() {
               <span className="ck" aria-hidden>
                 <CheckIcon />
               </span>
-              <span>
-                <strong>{it.head}</strong> {it.body}
+              <span className="sdp-who-txt">
+                <strong className="sdp-who-head">{it.head}</strong>
+                <span className="sdp-who-body">{it.body}</span>
               </span>
             </li>
           ))}
