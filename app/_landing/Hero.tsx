@@ -70,10 +70,10 @@ export function Hero() {
         <div className="sdp-hero-portrait" data-sdp-reveal style={d('.2s')}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={asset('/expert/stutie-circle.webp')}
-            alt="Stutie Gupta, The Soul Architect"
-            width={640}
-            height={640}
+            src={asset('/expert/stutie-hero.webp')}
+            alt="Stutie Gupta: 17+ years of experience, 1000+ people guided globally, 4D comprehensive reading"
+            width={1200}
+            height={836}
             decoding="async"
           />
         </div>

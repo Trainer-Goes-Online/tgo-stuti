@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SiteFooter } from '@/components/shared/SiteFooter';
 import { AlertIcon, WhatsappIcon } from '@/components/shared/icons';
 import { CAL_LINK } from '@/lib/booking';
+import { calTracking, withCalTracking } from '@/lib/cal-tracking';
 import { CALL_DECK, CALL_IS_NOT, CALL_STEPS, FAQ_PRIOR, FAQ_REMEDIES, FAQ_WHO } from '@/lib/call-copy';
 import { EMAIL_LABEL, LEGAL, PHONE_DIGITS } from '@/lib/legal';
 import { trackAddToCart, trackSchedule, trackViewItem } from '@/lib/track';
@@ -21,7 +22,7 @@ const CAL_ORIGIN = 'https://app.cal.com';
 /** cal.com namespaces per EVENT, so the namespace IS the slug. */
 const CAL_NS = CAL_LINK.split('/')[1] ?? '';
 const CAL_URL = CAL_LINK ? `https://cal.com/${CAL_LINK}` : '';
-const CAL_BRAND = '#C9500A';
+const CAL_BRAND = '#3B4A38';
 
 const MOUNT_ID = 'sg-cal';
 
@@ -99,6 +100,10 @@ export default function BookACallPage() {
     CAL_LINK ? 'loading' : 'unset',
   );
 
+  /* Set after mount: the server cannot see the visitor's saved ad. */
+  const [calUrl, setCalUrl] = useState(CAL_URL);
+  useEffect(() => setCalUrl(withCalTracking(CAL_URL)), []);
+
   /* Cal's `inline` MOUNTS an embed. A second call puts a second instance in
      the same container and the two fight (the form appears, then snaps back).
      StrictMode runs effects twice in development, so the boot is ref-guarded
@@ -156,7 +161,7 @@ export default function BookACallPage() {
 
       ns('inline', {
         elementOrSelector: `#${MOUNT_ID}`,
-        config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
+        config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', ...calTracking() },
         calLink: CAL_LINK,
       });
       ns('ui', {
@@ -220,7 +225,7 @@ export default function BookACallPage() {
             {CAL_URL ? (
               <p className="bk-direct">
                 Calendar not showing?{' '}
-                <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                <a href={calUrl} target="_blank" rel="noopener noreferrer">
                   Open the booking page directly
                 </a>
                 .
